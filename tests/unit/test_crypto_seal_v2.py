@@ -58,3 +58,16 @@ def test_wallet_seal_with_external_and_seal_time_cosigners(crypto: CryptoProvide
     sigs = cast("list[dict[str, str]]", body["signatures"])
     got = [s["public_key"] for s in sigs]
     assert got == sorted(k.hex() for k in keys)
+
+
+def test_wallet_seal_rejects_authorization_over_other_seal_key(crypto: CryptoProvider) -> None:
+    """Since 0.58 the blob verifies every authorization at seal time."""
+    seal, other_seal, external = _signer(crypto), _signer(crypto), _signer(crypto)
+    unsigned = TransactionBuilder(Network.LOCAL_NET).with_max_epoch(5).build_unsigned()
+    ext_wallet = OotleWallet(other_seal)
+    ext_wallet.register(external)
+    keys = [external.address().owner_pk]
+    auth = ext_wallet.authorize(external.address(), unsigned, authorizers=keys, crypto=crypto)
+    request = TransactionRequest().with_transaction(unsigned).add_authorization(auth)
+    with pytest.raises(CryptoBridgeError):
+        OotleWallet(seal).seal(request, crypto=crypto)

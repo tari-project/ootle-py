@@ -5,6 +5,24 @@ All notable changes to `ootle` are recorded here. The project follows
 releases may introduce breaking changes between minor versions, but
 each is called out below.
 
+## [0.8.3] — 2026-12-30
+
+Tracks the upstream
+[`tari-ootle` v0.58.0](https://github.com/tari-project/tari-ootle/releases/tag/v0.58.0)
+release.
+
+### Changed
+
+- **Vendored `ootle-wasm` and `ootle-wasm-bor` bumped to 0.58.0.**
+- **Sealing verifies every authorization** (upstream #4257).
+  `OotleWallet.seal` now raises `CryptoBridgeError` for an authorization
+  signed over a different seal key or authorizer set, instead of the
+  network rejecting the transaction.
+- **Re-signing replaces a signer's earlier signature** rather than adding a
+  second one, and a zero signing secret key is rejected.
+- **Odd-length hex in stealth inputs is reported as invalid hex**
+  (upstream #4382).
+
 ## [0.8.2] — 2026-11-27
 
 Tracks the upstream
