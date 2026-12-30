@@ -1,4 +1,4 @@
-upstream: 0.57.0
-sha256:   38f5f1e30064709ae13de61deb90935a662ef1b0695a2d70f41cf71ac4225c62
-fetched:  2026-11-27
-source:   https://www.npmjs.com/package/@tari-project/ootle-wasm/v/0.57.0
+upstream: 0.58.0
+sha256:   d6054ca3c7ff42e6249197e2a15a1ffcec6cdab93c44ccbc23d18bde3d3a34be
+fetched:  2026-12-30
+source:   https://www.npmjs.com/package/@tari-project/ootle-wasm/v/0.58.0
